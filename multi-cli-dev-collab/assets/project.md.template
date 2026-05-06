@@ -1,0 +1,251 @@
+# 📁 {PROJECT_NAME} — 项目总览
+
+<!--
+填写说明：
+- 本文件是项目的"百科全书"，新CLI角色加入时首先阅读此文件
+- {PROJECT_NAME} 替换为实际项目名称
+- {PROJECT_DESCRIPTION} 替换为一句话描述项目目标和定位
+- {PROJECT_ROOT} 替换为项目根目录绝对路径
+- {TECH_STACK} 替换为技术栈关键词
+- {DATE} 替换为项目创建日期
+- 保持内容更新，特别是技术栈和项目结构变化时
+-->
+
+---
+
+## 🏷️ 基本信息
+
+| 项目 | 内容 |
+|------|------|
+| **项目名称** | {PROJECT_NAME} |
+| **项目描述** | {PROJECT_DESCRIPTION} <!-- 用1-2句话描述项目目标和核心价值，例如：面向中小企业的在线商城系统，支持商品管理、订单处理和支付集成 --> |
+| **根目录** | `{PROJECT_ROOT}` <!-- 项目代码根目录绝对路径 --> |
+| **创建日期** | {DATE} <!-- 格式：YYYY-MM-DD --> |
+| **项目阶段** | 活跃开发中 <!-- 规划期 / 活跃开发中 / 维护期 / 已归档 --> |
+
+---
+
+## 🛠️ 技术栈
+
+<!--
+填写说明：
+- 列出项目使用的核心技术，按层级分类
+- 标注版本号（如果已确定）
+- 如果有选型理由，可在括号内简要说明
+-->
+
+### 后端
+
+| 技术 | 版本 | 说明 |
+|------|------|------|
+| Node.js | v20 LTS | 运行时环境 |
+| Express.js | ^4.18 | Web框架 |
+| TypeScript | ^5.3 | 类型系统 |
+| Prisma | ^5.7 | ORM + 数据库迁移 |
+| JWT | ^9.0 | 身份认证 |
+
+### 前端
+
+| 技术 | 版本 | 说明 |
+|------|------|------|
+| React | ^18.2 | UI框架 |
+| TypeScript | ^5.3 | 类型系统 |
+| Tailwind CSS | ^3.4 | 样式方案 |
+| Vite | ^5.0 | 构建工具 |
+
+### 数据库与基础设施
+
+| 技术 | 版本 | 说明 |
+|------|------|------|
+| PostgreSQL | 16 | 主数据库 |
+| Redis | 7.2 | 缓存 + Session存储 |
+| Docker | latest | 容器化部署 |
+| Nginx | latest | 反向代理 + 静态资源 |
+
+---
+
+## 📂 项目结构
+
+<!--
+填写说明：
+- 列出项目关键目录和文件，说明用途
+- 只展示重要目录，不需要列出每个文件
+- 标注哪些是各角色主要工作的目录
+-->
+
+```
+{PROJECT_ROOT}/
+├── 📁 backend/                 # 后端服务（{CLI_A} 主要负责）
+│   ├── src/
+│   │   ├── config/             # 配置文件（数据库、Redis、JWT密钥等）
+│   │   ├── controllers/        # 控制器层（请求处理逻辑）
+│   │   ├── middleware/         # 中间件（认证、日志、错误处理）
+│   │   ├── models/             # 数据模型（Prisma Schema定义）
+│   │   ├── routes/             # 路由定义
+│   │   ├── services/           # 业务逻辑层
+│   │   └── utils/              # 工具函数
+│   ├── prisma/
+│   │   └── schema.prisma       # 数据库Schema定义
+│   ├── tests/                  # 后端测试用例
+│   └── Dockerfile
+│
+├── 📁 frontend/                # 前端应用（{CLI_B} 主要负责）
+│   ├── src/
+│   │   ├── components/         # 可复用组件
+│   │   ├── pages/              # 页面级组件
+│   │   ├── hooks/              # 自定义React Hooks
+│   │   ├── services/           # API调用封装
+│   │   ├── stores/             # 状态管理（Zustand）
+│   │   └── types/              # TypeScript类型定义
+│   ├── public/                 # 静态资源
+│   └── Dockerfile
+│
+├── 📁 database/                # 数据库相关（{CLI_C} 主要负责）
+│   ├── migrations/             # 数据库迁移脚本
+│   ├── seeds/                  # 种子数据
+│   └── scripts/                # 数据库维护脚本
+│
+├── 📁 infrastructure/          # 基础设施（{CLI_D} 主要负责）
+│   ├── docker/                 # Docker配置
+│   ├── nginx/                  # Nginx配置
+│   └── ci/                     # CI/CD流水线配置
+│
+├── 📁 wiki/                    # 📋 项目Wiki（协作文档）
+│   ├── status.md               # 项目状态看板
+│   ├── project.md              # 本文件 — 项目总览
+│   ├── workspace.md            # 共享工作交流区
+│   ├── agents/                 # 各角色上下文卡
+│   │   ├── {CLI_A}.md
+│   │   ├── {CLI_B}.md
+│   │   ├── {CLI_C}.md
+│   │   └── {CLI_D}.md
+│   └── handoffs/               # 交接记录
+│       ├── HF-001.md
+│       └── ...
+│
+├── docker-compose.yml          # 开发环境编排
+├── Makefile                    # 常用命令快捷方式
+└── README.md                   # 项目README
+```
+
+---
+
+## 👥 角色与职责
+
+<!--
+填写说明：
+- 清晰列出每个角色的名称、职责范围和主要工作目录
+- 如果角色尚未确定，标注"待定"
+-->
+
+| 角色 | 职责范围 | 主要工作目录 |
+|------|----------|-------------|
+| **{CLI_A}** | 后端API开发、数据库模型设计、业务逻辑实现、接口文档维护 | `backend/src/` |
+| **{CLI_B}** | 前端页面开发、UI组件实现、用户交互、前后端联调 | `frontend/src/` |
+| **{CLI_C}** | 数据库设计与管理、数据迁移、性能优化、数据一致性保障 | `database/` |
+| **{CLI_D}** | 基础设施搭建、CI/CD配置、容器化部署、运维监控 | `infrastructure/` |
+
+---
+
+## 📐 开发规范
+
+<!--
+填写说明：
+- 列出团队统一的开发规范，确保各角色产出风格一致
+- 可根据项目实际情况调整
+-->
+
+### Git 分支规范
+
+```
+分支命名格式：
+- 功能开发：   feat/功能描述          例：feat/user-auth-jwt
+- 问题修复：   fix/问题描述            例：fix/login-validation
+- 文档更新：   docs/文档描述           例：docs/api-endpoints
+- 重构：       refactor/重构描述       例：refactor/service-layer
+- 紧急修复：   hotfix/问题描述         例：hotfix/payment-timeout
+```
+
+### 代码规范
+
+- **语言**：前后端统一使用 TypeScript，开启严格模式 (`strict: true`)
+- **格式化**：使用 Prettier 统一代码格式，提交前自动格式化
+- **Lint**：使用 ESLint，提交前必须零警告通过
+- **命名**：变量/函数用 camelCase，类型/接口用 PascalCase，常量用 UPPER_SNAKE_CASE
+- **注释**：复杂逻辑必须写注释，API函数写 JSDoc 说明参数和返回值
+
+### 提交流程
+
+```
+1. 从 main 分支创建功能分支：  git checkout -b feat/xxx
+2. 开发完成后本地测试通过：    npm test
+3. 提交代码（写清晰的commit信息）：git commit -m "feat: 添加用户JWT认证中间件"
+4. 推送到远程：                git push origin feat/xxx
+5. 发起 Pull Request，指定审查人
+6. CI通过后合并到 main 分支
+```
+
+### Commit 信息规范
+
+| 类型 | 用途 | 示例 |
+|------|------|------|
+| `feat:` | 新功能 | `feat: 添加用户登录API` |
+| `fix:` | 修复问题 | `fix: 修复注册时邮箱验证失败` |
+| `docs:` | 文档更新 | `docs: 更新API接口文档` |
+| `refactor:` | 代码重构 | `refactor: 优化数据库查询性能` |
+| `test:` | 测试相关 | `test: 添加订单模块单元测试` |
+| `chore:` | 构建/工具 | `chore: 更新Docker基础镜像` |
+
+---
+
+## 🔗 重要链接
+
+<!--
+填写说明：
+- 收集项目相关的所有重要链接，方便快速访问
+- 没有确定的链接可以标注"待定"
+-->
+
+| 类别 | 名称 | 链接 |
+|------|------|------|
+| 🎨 设计稿 | Figma 设计稿 | <!-- 粘贴Figma链接 --> 待定 |
+| 📖 API文档 | Swagger UI | `http://localhost:3000/api/docs` <!-- 开发环境地址 --> |
+| 📋 项目看板 | GitHub Projects | <!-- 粘贴GitHub Projects链接 --> 待定 |
+| 🗄️ 数据库 | Prisma Studio | `http://localhost:5555` <!-- Prisma Studio地址 --> |
+| 🧪 测试报告 | CI测试报告 | <!-- Jenkins/GitHub Actions链接 --> 待定 |
+| 🚀 部署环境 | 生产环境 | <!-- 生产环境地址 --> 待定 |
+| 🐳 镜像仓库 | Docker Registry | <!-- Harbor/DockerHub链接 --> 待定 |
+
+---
+
+## 🆘 常见问题
+
+<!--
+填写说明：
+- 记录项目开发中经常遇到的问题和解决方案
+- 新项目可以先留空，后续逐步补充
+-->
+
+### Q: 如何重置本地开发数据库？
+
+```bash
+# 删除现有数据卷并重新初始化
+docker-compose down -v
+docker-compose up -d postgres redis
+cd backend && npx prisma migrate dev && npx prisma db seed
+```
+
+### Q: 前后端端口冲突怎么办？
+
+后端默认端口 `3000`，前端默认端口 `5173`，Redis `6379`，Postgres `5432`。
+如果端口冲突，修改 `docker-compose.yml` 中的端口映射和 `.env` 文件。
+
+### Q: 如何添加新的环境变量？
+
+1. 在 `.env.example` 中添加变量名和示例值
+2. 在 `backend/src/config/` 中注册变量验证
+3. 通知其他角色更新各自的 `.env` 文件
+
+---
+
+<!-- 模板版本：v1.0 | 多CLI并行开发协作框架 -->
